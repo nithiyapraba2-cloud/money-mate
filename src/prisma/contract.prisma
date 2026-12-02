@@ -1,0 +1,43 @@
+// use prisma-8
+
+model User {
+  id           Int        @id @default(autoincrement())
+  name         String
+  email        String     @unique
+  passwordHash String
+  categories   Category[]
+  expenses     Expense[]
+  incomes      Income[]
+  createdAt    DateTime   @default(now()) @onCreate(now())
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String
+  user     User      @relation(fields: [userId], references: [id])
+  userId   Int
+  expenses Expense[]
+}
+
+model Expense {
+  id          Int                              @id @default(autoincrement())
+  amount      Decimal(precision: 12, scale: 2)
+  expenseDate DateTime
+  note        String?
+  user        User                             @relation(fields: [userId], references: [id])
+  userId      Int
+  category    Category                         @relation(fields: [categoryId], references: [id])
+  categoryId  Int
+  createdAt   DateTime                         @default(now()) @onCreate(now())
+}
+
+model Income {
+  id         Int                              @id @default(autoincrement())
+  source     String
+  amount     Decimal(precision: 12, scale: 2)
+  incomeDate DateTime
+  note       String?
+  user       User                             @relation(fields: [userId], references: [id])
+  userId     Int
+  createdAt  DateTime                         @default(now()) @onCreate(now())
+}
