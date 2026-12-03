@@ -3,7 +3,7 @@
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { db } from "../../prisma/db";
-import { createSession } from "../../lib/session";
+import { createSession, deleteSession } from "../../lib/session";
 
 export type FormState = { error?: string } | undefined;
 
@@ -61,4 +61,8 @@ export async function login(
 
   await createSession(user.id);
   redirect("/dashboard");
+}
+export async function logout() {
+  await deleteSession();
+  redirect("/login");
 }
